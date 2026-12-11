@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>وظائف الإمارات</title>
+<title>UAE JOBS</title>
 <meta name="description" content="ابحث عن أحدث الوظائف والفرص المهنية في الإمارات. ارفع سيرتك الذاتية أو اسأل المساعد الذكي ليرشح لك أنسب الوظائف المتاحة مع المصادر المباشرة.">
 
 <!-- وسوم المعاينة على مواقع التواصل الاجتماعي (Open Graph / WhatsApp / Facebook) -->
@@ -247,6 +247,7 @@ const CONFIG = {
   API_KEY: 'sk_30f64f1778e53a371a530a40ce6e893c7c6dc307445d13c7',
   LIMIT: 5,
   SITE_NAME: 'وظائف الإمارات',
+  TAB_TITLE: 'UAE JOBS',
   SITE_LOGO: 'Logo.jpg',
   HERO_TITLE: 'اسأل عن وظائف الإمارات',
   HERO_LEAD: 'أجيبك من مقالات وظائف الإمارات، وأرفق لك المصادر لتقرأ المزيد.',
@@ -281,7 +282,7 @@ addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY 
 function setSite(d) {
   const name = CONFIG.SITE_NAME || (d && d.site) || 'وظائف الإمارات';
   $('#siteName').textContent = name;
-  document.title = name + ' - مساعدك الذكي للبحث عن فرص العمل';
+  document.title = CONFIG.TAB_TITLE || 'UAE JOBS';
 
   const logoSrc = CONFIG.SITE_LOGO || (d && d.logo);
   if (logoSrc && /^(https?:\/\/|data:image\/|[\w./-]+\.(png|jpe?g|webp|svg))$/i.test(logoSrc)) {
