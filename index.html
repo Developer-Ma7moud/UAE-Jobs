@@ -3,8 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>خليجي دوت كوم</title>
-<meta name="description" content="دردشة ذكية تجيب من مقالات الموقع وتعرض لك المصادر.">
+<title>وظائف الإمارات - مساعدك الذكي للبحث عن فرص العمل</title>
+<meta name="description" content="ابحث عن أحدث الوظائف والفرص المهنية في الإمارات. ارفع سيرتك الذاتية أو اسأل المساعد الذكي ليرشح لك أنسب الوظائف المتاحة مع المصادر المباشرة.">
+
+<!-- وسوم المعاينة على مواقع التواصل الاجتماعي (Open Graph / WhatsApp / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:site_name" content="وظائف الإمارات">
+<meta property="og:title" content="وظائف الإمارات - مساعدك الذكي للبحث عن عمل">
+<meta property="og:description" content="ارفع سيرتك الذاتية أو اسأل عن تخصصك، وسيقوم المساعد الذكي بترشيح أنسب الوظائف المتاحة في الإمارات مع روابط التقديم المباشرة.">
+<meta property="og:image" content="Logo.jpg">
+<meta property="og:image:alt" content="شعار وظائف الإمارات">
+
+<!-- وسوم المعاينة على منصة X (Twitter) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="وظائف الإمارات - مساعدك الذكي للبحث عن عمل">
+<meta name="twitter:description" content="ارفع سيرتك الذاتية أو اسأل عن تخصصك، وسيقوم المساعد الذكي بترشيح أنسب الوظائف المتاحة في الإمارات.">
+<meta name="twitter:image" content="Logo.jpg">
+
+<!-- أيقونة المتصفح -->
+<link rel="icon" href="Logo.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="Logo.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,7 +60,7 @@
   .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0}
   .brand i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block;transform:rotate(45deg);flex:none}
-  .brand img{height:30px;max-width:90px;object-fit:contain;border-radius:6px;flex:none}
+  .brand img{height:34px;max-width:90px;object-fit:contain;border-radius:8px;flex:none}
   .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tools{display:flex;gap:8px}
   .icon-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);height:40px;min-width:40px;padding:0 12px;
@@ -184,25 +204,21 @@
 </head>
 <body>
 <header id="top"><div class="wrap bar">
-  <a class="brand" href="./" aria-label="الصفحة الرئيسية"><img id="logo" alt="" hidden><i id="mark"></i><span id="siteName"></span></a>
+  <a class="brand" href="./" aria-label="الصفحة الرئيسية">
+    <img id="logo" src="Logo.jpg" alt="شعار وظائف الإمارات" onerror="this.hidden=true;document.getElementById('mark').hidden=false;">
+    <i id="mark" hidden></i>
+    <span id="siteName">وظائف الإمارات</span>
+  </a>
   <div class="tools">
     <button class="icon-btn" id="newBtn" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">محادثة جديدة</span></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الثيم"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
   </div>
 </div></header>
-<script>
-  // اسم الموقع وشعاره من آخر زيارة، فيظهران فورًا قبل أي طلب شبكة
-  try {
-    var c = JSON.parse(localStorage.getItem('dest-site') || 'null');
-    if (c && c.name) { document.getElementById('siteName').textContent = c.name; document.title = c.name; }
-    if (c && c.logo && /^(https:\/\/|data:image\/)/.test(c.logo)) { var l = document.getElementById('logo'); l.src = c.logo; l.hidden = false; document.getElementById('mark').hidden = true; }
-  } catch (e) {}
-</script>
 
 <main class="wrap">
   <section class="welcome" id="welcome">
-    <h1 id="hTitle">اسأل أي شيء</h1>
-    <p id="hLead">أجيبك من مقالات الموقع، وأرفق لك المصادر لتقرأ المزيد.</p>
+    <h1 id="hTitle">اسأل عن وظائف الإمارات</h1>
+    <p id="hLead">أجيبك من مقالات وظائف الإمارات، وأرفق لك المصادر لتقرأ المزيد.</p>
     <button class="cta" id="cta" type="button"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg><span><b id="ctaT"></b><small id="ctaH"></small></span></button>
     <div class="starters" id="starters" aria-label="أسئلة للبدء"></div>
   </section>
@@ -230,11 +246,12 @@ const CONFIG = {
   // تنبيه: أي مفتاح داخل صفحة عامة يراه كل من يفتح "عرض المصدر". استخدم مفتاحًا مخصصًا لهذه الصفحة وألغِه من لوحة التحكم عند الحاجة.
   API_KEY: 'sk_30f64f1778e53a371a530a40ce6e893c7c6dc307445d13c7',
   LIMIT: 5,
-  SITE_NAME: '',                 // فارغ = يؤخذ من لوحة التحكم
-  HERO_TITLE: '',                // فارغ = يُبنى من مجال الموقع
-  HERO_LEAD: '',
-  PLACEHOLDER: 'اكتب سؤالك…',
-  FILE_QUESTION: 'حلّل الملف المرفق واقترح عليّ أنسب الوظائف أو الفرص المتاحة',  // سؤال تلقائي لو أرسل الزائر ملفًا بلا نص
+  SITE_NAME: 'وظائف الإمارات',
+  SITE_LOGO: 'Logo.jpg',
+  HERO_TITLE: 'اسأل عن وظائف الإمارات',
+  HERO_LEAD: 'أجيبك من مقالات وظائف الإمارات، وأرفق لك المصادر لتقرأ المزيد.',
+  PLACEHOLDER: 'اكتب سؤالك أو تخصصك…',
+  FILE_QUESTION: 'حلّل الملف المرفق واقترح عليّ أنسب الوظائف أو الفرص المتاحة',
   UPLOAD_TITLE: 'ارفع ملفك ليقرأه المساعد',
   UPLOAD_HINT: 'سيرة ذاتية أو صورة أو PDF، ونرشّح لك الأنسب من الموقع. نقرأ الملف داخل متصفحك ولا نرفعه.',
   STORE_KEY: 'dest-chat-v1',
@@ -262,14 +279,19 @@ $('#themeBtn').addEventListener('click', () => {
 addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 6), { passive: true });
 
 function setSite(d) {
-  if (!d) return;
-  const name = CONFIG.SITE_NAME || d.site;
-  if (name) { $('#siteName').textContent = name; document.title = name; }
-  if (d.logo && /^(https:\/\/|data:image\/)/.test(d.logo)) { const l = $('#logo'); l.src = d.logo; l.hidden = false; $('#mark').hidden = true; }
-  const old = store.get('dest-site', {});
-  store.set('dest-site', { name: name || old.name || '', logo: d.logo !== undefined ? d.logo : old.logo || '' });
+  const name = CONFIG.SITE_NAME || (d && d.site) || 'وظائف الإمارات';
+  $('#siteName').textContent = name;
+  document.title = name + ' - مساعدك الذكي للبحث عن فرص العمل';
+
+  const logoSrc = CONFIG.SITE_LOGO || (d && d.logo);
+  if (logoSrc && /^(https?:\/\/|data:image\/|[\w./-]+\.(png|jpe?g|webp|svg))$/i.test(logoSrc)) {
+    const l = $('#logo');
+    l.src = logoSrc;
+    l.hidden = false;
+    $('#mark').hidden = true;
+  }
 }
-if (CONFIG.SITE_NAME) setSite({ site: CONFIG.SITE_NAME });
+setSite();
 
 /* ============ نص الإجابة (آمن) ============ */
 function cite(text, n) {
@@ -297,7 +319,7 @@ function typeInto(el, { onTick, skipOn } = {}) {
     for (let n; (n = walker.nextNode());) { if (n.nodeValue) nodes.push({ n, full: n.nodeValue }); }
     const total = nodes.reduce((a, x) => a + x.full.length, 0);
     nodes.forEach((x) => (x.n.nodeValue = ''));
-    const frames = Math.min(Math.max(total / 3.2, 40), 330);   // بحد أقصى نحو 5 ثوانٍ
+    const frames = Math.min(Math.max(total / 3.2, 40), 330);
     const step = Math.max(1, Math.ceil(total / frames));
     let done = 0, idx = 0, off = 0, stop = false;
     el.classList.add('typing');
@@ -366,7 +388,7 @@ function actionsHtml() {
 function aiShell(m) {
   const d = m.data || {};
   const label = d.ad && d.ad.label ? '<span class="badge">' + esc(d.ad.label) + '</span>' : '';
-  return '<div class="who"><i></i>' + label + '<span>مساعد ' + esc($('#siteName').textContent) + '</span></div>';
+  return '<div class="who"><i></i>' + label + '<span>مساعد ' + esc(CONFIG.SITE_NAME) + '</span></div>';
 }
 
 function userEl(m) {
@@ -395,7 +417,7 @@ function thinkEl() {
   const e = document.createElement('div');
   e.className = 'msg-ai enter';
   e.innerHTML = '<div class="think"><span class="orb"><i></i><i></i></span><span class="think-txt"><b id="tStage">نفهم سؤالك…</b><small>قد يستغرق ذلك بضع ثوانٍ</small><span class="think-bar"></span></span></div>';
-  const st = ['نفهم سؤالك…', 'نبحث في الأرشيف…', 'نختار أنسب المصادر…', 'نكتب لك الإجابة…'];
+  const st = ['نفهم سؤالك…', 'نبحث في الأرشيف…', 'نختار أنسب الوظائف…', 'نكتب لك الإجابة…'];
   let i = 0;
   thinkTimer = setInterval(() => { const b = e.querySelector('#tStage'); if (!b) return; i = Math.min(i + 1, st.length - 1); b.style.opacity = 0; setTimeout(() => { b.textContent = st[i]; b.style.opacity = 1; }, 180); }, 2200);
   return e;
@@ -416,7 +438,6 @@ function errEl(text, withRetry = true) {
 }
 
 /* ============ الملفات: تُقرأ داخل المتصفح ثم يُرسل النص فقط ============ */
-// تعمل مع أي API حتى لو لا يدعم الملفات أو الصور. لو فعّلت "Vision" من اللوحة تُرسل الصورة أيضًا.
 const CV_DEFAULT = CONFIG.FILE_QUESTION;
 const FILE_MAX = 10 * 1024 * 1024;
 const CDN = {
@@ -470,7 +491,6 @@ async function readPdf(file, my) {
     prog(my, i / n, 'قراءة الصفحات');
   }
   if (tidy(text).length >= 80) return text;
-  // ملف ممسوح ضوئيًا (بلا نص): نحوّل أول صفحاته إلى صور ونقرأها بالـ OCR
   const canvases = [];
   for (let i = 1; i <= Math.min(pdf.numPages, 3); i++) {
     const pg = await pdf.getPage(i);
@@ -493,7 +513,7 @@ async function readImage(file, my) {
   };
   const image = visionOn ? draw(1280).toDataURL('image/jpeg', 0.82) : '';
   let text = '';
-  try { text = await ocrMany([draw(1800)], my); } catch (e) { if (!image) throw e; }   // لو تعذّر الـ OCR والـ API يدعم الصور نكتفي بالصورة
+  try { text = await ocrMany([draw(1800)], my); } catch (e) { if (!image) throw e; }
   return { text, image };
 }
 
@@ -604,7 +624,6 @@ const ta = $('#q');
 ta.placeholder = CONFIG.PLACEHOLDER;
 function grow() { ta.style.height = '46px'; ta.style.height = Math.min(ta.scrollHeight, 150) + 'px'; }
 ta.addEventListener('input', grow);
-// Enter = سطر جديد. الإرسال بزر الإرسال (أو Ctrl/Cmd + Enter للاختصار)
 ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); $('#form').requestSubmit(); } });
 $('#form').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -681,13 +700,13 @@ async function boot() {
     setSite(d);
     visionOn = !!d.vision;
     const niche = (d.niche || '').trim();
-    $('#hTitle').textContent = CONFIG.HERO_TITLE || (niche ? 'اسأل عن ' + niche : 'اسأل أي شيء');
-    $('#hLead').textContent = CONFIG.HERO_LEAD || 'أجيبك من مقالات ' + (d.site || 'الموقع') + '، وأرفق لك المصادر لتقرأ المزيد.';
+    $('#hTitle').textContent = CONFIG.HERO_TITLE || (niche ? 'اسأل عن ' + niche : 'اسأل عن وظائف الإمارات');
+    $('#hLead').textContent = CONFIG.HERO_LEAD || 'أجيبك من مقالات ' + CONFIG.SITE_NAME + '، وأرفق لك المصادر لتقرأ المزيد.';
     const box = $('#starters');
     box.innerHTML = (d.topics || []).slice(0, 6).map((t) => '<button class="starter" type="button" data-q="' + esc(t) + '"><small>اسأل عن</small><b>' + esc(t) + '</b></button>').join('');
     requestAnimationFrame(() => box.classList.add('in'));
   } catch {
-    if (!$('#siteName').textContent) { $('#siteName').textContent = 'اسأل'; document.title = 'اسأل'; }
+    setSite();
   }
   const q0 = new URLSearchParams(location.search).get('q');
   if (q0) { history.replaceState({}, '', location.pathname); ask(q0); }
