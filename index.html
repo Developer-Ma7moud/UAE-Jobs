@@ -1,1 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البحث الذكي</title>
+<meta name="description" content="ابحث واحصل على إجابة مختصرة مع المصادر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // يمنع وميض الثيم: يقرأ الاختيار المحفوظ أو إعداد الجهاز قبل الرسم
+  try {
+    var t = localStorage.getItem('dest-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<style>
+  :root{
+    --bg:#F3F5F8; --surface:#FFFFFF; --ink:#0F1728; --muted:#586277; --line:#D8DEE8;
+    --accent:#2B3BFF; --accent-ink:#FFFFFF; --tint:#E9ECFF; --tint-ink:#1B26B8;
+    --radius:14px; --font:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  }
+  [data-theme="dark"]{
+    --bg:#0A0F1E; --surface:#111936; --ink:#EAF0FF; --muted:#98A4C0; --line:#222C4E;
+    --accent:#8190FF; --accent-ink:#0A0F1E; --tint:#19224A; --tint-ink:#C9D0FF;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;font-size:16px;
+       background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;background-position:0 0}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px 72px}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 8px}
+  .brand{font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block;transform:rotate(45deg)}
+  .icon-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+            width:42px;height:42px;border-radius:12px;cursor:pointer;display:grid;place-items:center;font-size:18px}
+  .icon-btn:hover{border-color:var(--accent)}
+
+  .hero{padding:56px 0 26px}
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em;max-width:16em}
+  .lead{margin:0;color:var(--muted);max-width:34em;font-size:17px}
+
+  form.search{margin-top:30px;display:flex;gap:0;background:var(--surface);border:2px solid var(--ink);border-radius:18px;
+              padding:6px;box-shadow:6px 6px 0 var(--accent);transition:box-shadow .15s,transform .15s}
+  form.search:focus-within{box-shadow:3px 3px 0 var(--accent);transform:translate(3px,3px)}
+  form.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;padding:12px 16px;outline:0}
+  form.search input::placeholder{color:var(--muted)}
+  form.search button{appearance:none;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;
+                     font-size:16px;padding:0 26px;border-radius:12px;cursor:pointer;min-height:48px}
+  form.search button:disabled{opacity:.6;cursor:progress}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+  .chips .lbl{color:var(--muted);font-size:14px;margin-inline-end:4px}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;
+        padding:5px 14px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:var(--accent);color:var(--tint-ink)}
+  .link-btn{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+
+  #results{margin-top:40px;min-height:40px}
+  .status{color:var(--muted);font-size:15px;margin:0 0 18px}
+  .msg{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
+  .msg.err{border-inline-start-color:#E5484D}
+  .msg b{display:block;margin-bottom:2px}
+
+  /* إعلان الذكاء الاصطناعي */
+  .ad{background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:var(--radius);padding:20px 22px;margin-bottom:34px}
+  .ad-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .badge{background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;padding:2px 12px;border-radius:7px}
+  .ad-note{color:var(--tint-ink);font-size:13px;opacity:.85}
+  .ad-text{margin:0;font-size:18px;line-height:1.9;color:var(--ink)}
+  .cite{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin:0 3px;border-radius:7px;background:var(--surface);
+        color:var(--tint-ink);font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);vertical-align:2px}
+  .cite:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+  /* المصادر */
+  .src-title{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-size:20px}
+  .src-title small{color:var(--muted);font-weight:400;font-size:14px}
+  ol.sources{list-style:none;margin:0;padding:0}
+  ol.sources li{border-top:1px solid var(--line)}
+  ol.sources li:last-child{border-bottom:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:28px 104px 1fr;gap:16px;align-items:start;padding:18px 6px;text-decoration:none;border-radius:12px}
+  .row:hover{background:var(--surface)}
+  .row:hover .t{color:var(--accent)}
+  li:target .row{background:var(--surface);box-shadow:inset 4px 0 0 var(--accent)}
+  .num{font-weight:700;color:var(--accent);font-size:15px;padding-top:2px}
+  .thumb{width:104px;height:78px;border-radius:10px;overflow:hidden;background:var(--tint);border:1px solid var(--line);display:grid;place-items:center;
+         color:var(--tint-ink);font-weight:700;font-size:26px}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .t{display:block;font-weight:600;font-size:17px;line-height:1.5;margin-bottom:2px}
+  .s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:15px;line-height:1.7}
+  .h{display:inline-block;margin-top:6px;font-size:13px;color:var(--muted);direction:ltr}
+
+  .skel{height:78px;border-radius:12px;margin:18px 0;background:linear-gradient(90deg,var(--line),var(--surface),var(--line));background-size:200% 100%;animation:sk 1.3s linear infinite}
+  .skel.big{height:120px}
+  @keyframes sk{to{background-position:-200% 0}}
+  .reveal{animation:rise .35s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+
+  @media (max-width:560px){
+    .hero{padding-top:34px}
+    form.search{flex-wrap:wrap}
+    form.search input{flex-basis:100%}
+    form.search button{width:100%;margin-top:6px}
+    .row{grid-template-columns:22px 76px 1fr;gap:12px}
+    .thumb{width:76px;height:64px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./" id="brand"><i></i><span id="siteName">البحث الذكي</span></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الثيم"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </header>
+
+  <section class="hero">
+    <h1 id="heroTitle">اكتب ما تبحث عنه</h1>
+    <p class="lead" id="heroLead">نختار لك أنسب المقالات من الأرشيف ونكتب لك خلاصة قصيرة معها.</p>
+
+    <form class="search" id="form" role="search" autocomplete="off">
+      <input id="q" name="q" type="search" placeholder="مثال: كيف أبدأ؟" aria-label="كلمات البحث" maxlength="300" required>
+      <button id="go" type="submit">بحث</button>
+    </form>
+
+    <div class="chips" id="chips" hidden></div>
+  </section>
+
+  <div id="results" aria-live="polite"></div>
+
+  <footer id="foot">الخلاصة مكتوبة بالذكاء الاصطناعي اعتمادًا على محتوى الموقع، وقد تحتاج لمراجعة المصدر.</footer>
+</div>
+
+<script>
+/* ============ إعدادات الربط ============ */
+const CONFIG = {
+  API_BASE: 'https://archive-ai.x7oud3.workers.dev',
+  // تنبيه: أي مفتاح داخل صفحة عامة يراه كل من يفتح "عرض المصدر". استخدم مفتاحًا مخصصًا لهذه الصفحة وألغِه من لوحة التحكم عند الحاجة.
+  API_KEY: 'sk_30f64f1778e53a371a530a40ce6e893c7c6dc307445d13c7',
+  LIMIT: 6,
+  SITE_NAME: '',                       // اتركه فارغًا ليُؤخذ اسم الموقع من لوحة التحكم
+  HERO_TITLE: 'اكتب ما تبحث عنه',
+  HERO_LEAD: 'نختار لك أنسب المقالات من الأرشيف ونكتب لك خلاصة قصيرة معها.',
+  PLACEHOLDER: 'مثال: كيف أبدأ؟',
+  SUGGESTIONS: [],                     // مثال: ['أحدث المقالات','نصائح للمبتدئين']
+};
+
+/* ============ أدوات ============ */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+/* ============ الثيم ============ */
+$('#themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('dest-theme', next); } catch {}
+});
+
+/* ============ الواجهة ============ */
+function setSite(name) {
+  if (!name) return;
+  $('#siteName').textContent = name;
+  document.title = name;
+}
+setSite(CONFIG.SITE_NAME);
+$('#heroTitle').textContent = CONFIG.HERO_TITLE;
+$('#heroLead').textContent = CONFIG.HERO_LEAD;
+$('#q').placeholder = CONFIG.PLACEHOLDER;
+
+function renderChips() {
+  const recent = store.get('dest-recent', []);
+  const box = $('#chips');
+  const items = recent.length ? recent : CONFIG.SUGGESTIONS;
+  if (!items.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = '<span class="lbl">' + (recent.length ? 'عمليات بحث سابقة:' : 'جرّب:') + '</span>' +
+    items.map((t) => '<button type="button" class="chip" data-q="' + esc(t) + '">' + esc(t) + '</button>').join('') +
+    (recent.length ? '<button type="button" class="link-btn" id="clr">مسح السجل</button>' : '');
+}
+$('#chips').addEventListener('click', (e) => {
+  const c = e.target.closest('.chip');
+  if (c) { $('#q').value = c.dataset.q; submit(c.dataset.q); }
+  if (e.target.id === 'clr') { store.set('dest-recent', []); renderChips(); }
+});
+function remember(q) {
+  const list = [q, ...store.get('dest-recent', []).filter((x) => x !== q)].slice(0, 5);
+  store.set('dest-recent', list);
+  renderChips();
+}
+
+function citeText(text, n) {
+  return esc(text)
+    .replace(/\[(\d{1,2})\]/g, (m, i) => (+i >= 1 && +i <= n ? '<a class="cite" href="#src-' + i + '" aria-label="المصدر ' + i + '">' + i + '</a>' : m))
+    .replace(/\n+/g, '<br>');
+}
+
+function thumb(s) {
+  const img = safeUrl(s.image);
+  const letter = esc((s.title || '؟').trim().charAt(0));
+  return img
+    ? '<span class="thumb"><img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-letter="' + letter + '"></span>'
+    : '<span class="thumb">' + letter + '</span>';
+}
+
+function render(data) {
+  const sources = data.sources || [];
+  let html = '';
+  if (data.ad && data.ad.text) {
+    html += '<section class="ad reveal" aria-label="إعلان"><div class="ad-head"><span class="badge">' + esc(data.ad.label || 'إعلان') +
+      '</span><span class="ad-note">مكتوب بالذكاء الاصطناعي من محتوى الموقع</span></div><p class="ad-text">' + citeText(data.ad.text, sources.length) + '</p></section>';
+  }
+  if (sources.length) {
+    html += '<section class="reveal"><h2 class="src-title">المصادر <small>' + sources.length + ' نتيجة</small></h2><ol class="sources">' +
+      sources.map((s, i) => {
+        const url = safeUrl(s.url);
+        const host = hostOf(s.original || '');
+        return '<li id="src-' + (i + 1) + '"><a class="row" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="num">' + (i + 1) + '</span>' + thumb(s) +
+          '<span><span class="t">' + esc(s.title || 'بدون عنوان') + '</span>' +
+          (s.summary ? '<span class="s">' + esc(s.summary) + '</span>' : '') +
+          (host ? '<span class="h">' + esc(host) + '</span>' : '') + '</span></a></li>';
+      }).join('') + '</ol></section>';
+  } else {
+    html += '<div class="msg reveal"><b>لا توجد نتائج مطابقة</b>جرّب كلمات أبسط أو أقل تحديدًا.</div>';
+  }
+  $('#results').innerHTML = html;
+}
+
+// صورة لا تُحمَّل => حرف بديل
+$('#results').addEventListener('error', (e) => {
+  const im = e.target;
+  if (im.tagName === 'IMG') im.parentElement.textContent = im.dataset.letter || '؟';
+}, true);
+
+function showError(title, text) {
+  $('#results').innerHTML = '<div class="msg err reveal" role="alert"><b>' + esc(title) + '</b>' + esc(text) + '</div>';
+}
+
+/* ============ البحث ============ */
+let ctrl;
+async function run(q) {
+  if (ctrl) ctrl.abort();
+  ctrl = new AbortController();
+  const btn = $('#go');
+  btn.disabled = true;
+  $('#results').innerHTML = '<div class="skel big"></div><div class="skel"></div><div class="skel"></div>';
+  try {
+    const url = CONFIG.API_BASE.replace(/\/+$/, '') + '/v1/search?q=' + encodeURIComponent(q) + '&limit=' + CONFIG.LIMIT;
+    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + CONFIG.API_KEY }, signal: ctrl.signal });
+    if (r.status === 404) return showError('تعذّر التحقق من المفتاح', 'المفتاح غير صالح أو ملغي. أنشئ مفتاحًا جديدًا من لوحة التحكم وضعه في إعدادات هذه الصفحة.');
+    if (r.status === 400) return showError('الطلب غير مكتمل', 'اكتب كلمة أو جملة للبحث.');
+    if (!r.ok) return showError('الخدمة لا تستجيب الآن', 'حاول مرة أخرى بعد قليل.');
+    const data = await r.json();
+    if (!CONFIG.SITE_NAME) setSite(data.site);
+    render(data);
+    remember(q);
+  } catch (e) {
+    if (e.name !== 'AbortError') showError('تعذّر الاتصال', 'تأكد من الاتصال بالإنترنت ثم أعد المحاولة.');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function submit(q, push = true) {
+  q = (q || '').trim();
+  if (!q) return;
+  if (push) history.pushState({ q }, '', '?q=' + encodeURIComponent(q));
+  run(q);
+}
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); submit($('#q').value); });
+addEventListener('popstate', () => {
+  const q = new URLSearchParams(location.search).get('q') || '';
+  $('#q').value = q;
+  if (q) run(q); else $('#results').innerHTML = '';
+});
+addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== $('#q') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); $('#q').focus(); }
+});
+
+renderChips();
+const initial = new URLSearchParams(location.search).get('q');
+if (initial) { $('#q').value = initial; submit(initial, false); }
+</script>
+</body>
+</html>
